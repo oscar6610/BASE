@@ -1,0 +1,27 @@
+<!-- templates/base.html -->
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SSGH</title>
+  {% load static %}
+  <link href="{% static 'css/dist/styles.css' %}" rel="stylesheet" />
+</head>
+<body class="bg-gray-100 text-gray-900">
+  <nav class="bg-white shadow p-4 mb-6">
+    <div class="container mx-auto flex justify-between items-center">
+      <a href="{% url 'Home' %}" class="font-bold text-lg">SSGH</a>
+      <div class="space-x-4">
+        <a href="{% url 'hospital:madre-list' %}" class="hover:underline">Madres</a>
+        <a href="{% url 'hospital:doctor-list' %}" class="hover:underline">Doctores</a>
+        <a href="{% url 'hospital:parto-list' %}" class="hover:underline">Partos</a>
+        <a href="{% url 'hospital:reciennacido-list' %}" class="hover:underline">Recién Nacidos</a>
+      </div>
+    </div>
+  </nav>
+  <main class="container mx-auto px-4">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

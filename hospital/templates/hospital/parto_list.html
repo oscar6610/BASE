@@ -1,0 +1,17 @@
+<!-- templates/hospital/parto_list.html -->
+{% extends "base.html" %}
+{% block content %}
+<div class="flex justify-between items-center mb-4">
+  <h1 class="text-2xl font-semibold">Partos</h1>
+  <a href="{% url 'hospital:parto-create' %}" class="bg-blue-600 text-white px-4 py-2 rounded">Registrar Parto</a>
+</div>
+<ul class="space-y-2">
+  {% for p in partos %}
+    <li class="bg-white p-3 rounded shadow">
+      {{ p.fecha_parto }} — Madre: {{ p.madre.nombre }} — Tipo: {{ p.get_tipo_parto_display }} — Doctor: {{ p.doctor }}
+    </li>
+  {% empty %}
+    <li>No hay partos registrados.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

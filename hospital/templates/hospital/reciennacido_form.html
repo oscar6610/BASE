@@ -1,0 +1,14 @@
+<!-- templates/hospital/reciennacido_form.html -->
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+{% block content %}
+<h1 class="text-xl font-semibold mb-4">Registrar Recién Nacido</h1>
+<form method="post" class="bg-white p-4 rounded shadow">
+  {% csrf_token %}
+  {{ form|crispy }}
+  <div class="mt-4">
+    <button type="submit" class="bg-green-600 text-white px-4 py-2 rounded">Guardar</button>
+    <a href="{% url 'hospital:reciennacido-list' %}" class="ml-2 text-gray-600">Cancelar</a>
+  </div>
+</form>
+{% endblock %}

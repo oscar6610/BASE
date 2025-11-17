@@ -1,0 +1,14 @@
+<!-- templates/hospital/madre_detail.html -->
+{% extends "base.html" %}
+{% block content %}
+<div class="bg-white p-4 rounded shadow">
+  <h1 class="text-xl font-bold">{{ madre.nombre }}</h1>
+  <p>RUT: {{ madre.rut }}</p>
+  <p>Tel: {{ madre.telefono }}</p>
+  <p>Dirección: {{ madre.direccion }}</p>
+  <p>Email: {{ madre.email }}</p>
+  <div class="mt-4">
+    <a href="{% url 'hospital:madre-update' madre.pk %}" class="text-yellow-600">Editar</a>
+  </div>
+</div>
+{% endblock %}
